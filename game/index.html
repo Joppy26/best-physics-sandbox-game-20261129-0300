@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Build, Launch, Break</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Tumbleworks</h1>
+    <p class="tagline">Build a machine, launch it over the gap, reach the flag.</p>
+    <div id="hud">
+      <span id="hud-mode">BUILD</span>
+      <span id="hud-distance">Distance 0.0 m</span>
+      <span id="hud-parts">Parts 0/40</span>
+      <span id="hud-best">Best 0.0 m</span>
+    </div>
+  </header>
+  <div id="toolbar"></div>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="toast"></div>
+    <div id="result">
+      <div id="result-title">GOAL REACHED</div>
+      <div id="result-body"></div>
+      <button id="result-again">Build again</button>
+    </div>
+  </div>
+  <div id="controls">
+    <button id="play-btn">▶ Play</button>
+    <button id="launch-btn">🚀 Launch</button>
+    <button id="reset-btn">Clear yard</button>
+    <button id="sound-btn">Sound: on</button>
+    <span id="hint">Light beam, stacks well</span>
+  </div>
+  <p id="help">Click to place a part · drag a placed part to move it · right-click to erase · R rotates · Space plays/pauses · L launches · C clears · M mutes. Build a vehicle or a bridge, then launch it across the pit to the green flag.</p>
+</div>
+<script type="module">
+import { boot } from './src/main.js';
+const game = boot();
+document.getElementById('result-again').addEventListener('click', () => {
+  game.clearParts();
+  game.mode = 'build';
+  game.syncButtons();
+});
+</script>
+</body>
+</html>
